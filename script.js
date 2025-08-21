@@ -13,38 +13,57 @@
 
 
 
-async function fetchJson(url) {
-    const response = await fetch(url);
-    const obj = await response.json();
-    return obj;
+// async function fetchJson(url) {
+//     const response = await fetch(url);
+//     const obj = await response.json();
+//     return obj;
+
+// }
+
+// function getChefBirthday(id) {
+//     return new Promise((resolve, reject) => {
+//         fetchJson(`https://dummyjson.com/recipes/${id}`)
+//             .then(data => {
+//                 const userId = data.userId;
+//                 fetchJson(`https://dummyjson.com/users/${userId}`)
+// .then(userData => {
+//     resolve(userData.birthDate);
+//     console.log(`La data di nascita dello chef è: ${userData.birthDate}`);
+// })
+// .catch(error => {
+//     reject(`Error fetching user data: ${error}`);
+// })
+//             })
+//     });
+// }
+
+// getChefBirthday(1)
+//     .then(birthDate => {
+//         console.log(`La data di nascita dello chef è: ${birthDate}`);
+//     })
+//     .catch(error => {
+//         console.error(`Errore: ${error}`);
+//     });
 
 
+async function getChefBirthday(id) {
+    const response = await fetch(`https://dummyjson.com/recipes/${id}`);
+    const ricetta = await response.json();
+    console.log(ricetta);
+    const chefResponse = await fetch(`https://dummyjson.com/users/${ricetta.userId}`);
+    const chef = await chefResponse.json();
+    console.log(chef);
+    return chef.birthDate;
 }
 
-
-
-
-function getChefBirthday(id) {
-    return new Promise((resolve, reject) => {
-        fetchJson(`https://dummyjson.com/recipes/${id}`)
-            .then(data => {
-                const userId = data.userId;
-                fetchJson(`https://dummyjson.com/users/${userId}`)
-                    .then(userData => {
-                        resolve(userData.birthDate);
-                        console.log(`La data di nascita dello chef è: ${userData.birthDate}`);
-                    })
-                    .catch(error => {
-                        reject(`Error fetching user data: ${error}`);
-                    })
-            })
-    });
-}
-
-getChefBirthday(1)
-    .then(birthDate => {
-        console.log(`La data di nascita dello chef è: ${birthDate}`);
-    })
-    .catch(error => {
+(async () => {
+    
+    try {
+        const birthday = await getChefBirthday(1);
+        console.log(`La data di nascita dello chef è: ${birthday}`);
+    }catch (error) {
         console.error(`Errore: ${error}`);
-    });
+    }
+ 
+})();
+
